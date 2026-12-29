@@ -1,0 +1,48 @@
+(django_app) {
+    reverse_proxy web:8000 {
+        # Do not trust a visitor-supplied forwarded header.
+        header_up X-Forwarded-Proto https
+        # Overwrite this custom header. Django trusts it only from the exact
+        # configured proxy peer, never from a visitor's forwarded headers.
+        header_up X-Firm-Client-IP {remote_host}
+    }
+}
+
+# Caddy provisions and renews TLS certificates for a real, reachable domain.
+{$FIRM_DOMAIN} {
+    encode zstd gzip
+    # No access-log directive: do not record IPs, request paths or query strings.
+    @settingsEditor {
+        method POST
+        path_regexp ^/(staff/settings|manage/firm/sitesettings/(add|[0-9]+/change))/$
+    }
+    handle @settingsEditor {
+        request_body {
+            max_size 21MiB
+        }
+        import django_app
+    }
+    @imageEditors {
+        method POST
+        path_regexp ^/(staff/content/(people|resources)/(new|[0-9]+)|manage/firm/(article|teammember)/(add|[0-9]+/change))/$
+    }
+    handle @imageEditors {
+        request_body {
+            max_size 11MiB
+        }
+        import django_app
+    }
+    @workspace path /staff/* /manage/*
+    handle @workspace {
+        request_body {
+            max_size 128KiB
+        }
+        import django_app
+    }
+    handle {
+        request_body {
+            max_size 16KiB
+        }
+        import django_app
+    }
+}

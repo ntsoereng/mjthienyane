@@ -1,0 +1,5 @@
+<a href="{% url 'home' %}" {% if page == 'home' %}aria-current="page"{% endif %}>Home</a>
+<a href="{% url 'about' %}" {% if page == 'about' %}aria-current="page"{% endif %}>The firm</a>
+<a href="{% url 'practices' %}" {% if page == 'practices' %}aria-current="{% if area %}true{% else %}page{% endif %}"{% endif %}>Practice areas</a>
+<a href="{% url 'insights' %}" {% if page == 'insights' %}aria-current="{% if article %}true{% else %}page{% endif %}"{% endif %}>Insights</a>
+<a href="{% url 'home' %}#faqs">FAQs</a>

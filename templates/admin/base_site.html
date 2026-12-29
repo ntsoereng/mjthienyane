@@ -1,0 +1,9 @@
+{% extends 'admin/base.html' %}{% load static %}
+{% block title %}{{ title }} | Firm administration{% endblock %}
+{% block dark-mode-vars %}
+  <link rel="stylesheet" href="{% static 'admin/css/dark_mode.css' %}">
+  {% include 'includes/appearance.html' %}
+{% endblock %}
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/admin.css' %}">{% endblock %}
+{% block branding %}<div class="firm-admin-brand"><a href="{% url 'admin:index' %}"><span class="admin-monogram">MJ</span><span>M.J. Thienyane & Associates<small>FIRM ADMINISTRATION</small></span></a></div>{% endblock %}
+{% block nav-global %}{% endblock %}

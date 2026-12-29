@@ -1,0 +1,16 @@
+.venv/
+.local/
+.env
+__pycache__/
+*.py[cod]
+*.sqlite3*
+staticfiles/
+*.log
+*.svg.secret
+coverage.xml
+.coverage
+htmlcov/
+.pytest_cache/
+.DS_Store
+artifacts/
+node_modules/

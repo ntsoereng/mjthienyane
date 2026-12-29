@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<article>
+  <header class="page-header">
+    <div class="wrap">
+      <a class="breadcrumb" href="{% url 'insights' %}">All legal insights</a>
+      <h1>{{ article.title }}</h1>
+      <p class="page-lead">{{ article.summary }}</p>
+      <p class="article-date">{{ article.category }} · {{ article.reading_minutes }} min read · Published <time datetime="{{ article.published_at|date:'c' }}">{{ article.published_at|date:'j F Y' }}</time>{% if article.reviewed_by %} · Reviewed by {{ article.reviewed_by }}{% endif %}</p>
+    </div>
+  </header>
+  <div class="wrap detail-layout section-bottom">
+    <div class="prose">
+      {% if article.featured_image %}<img class="featured-image" src="{{ article.featured_image.url }}" alt="{{ article.featured_image_alt }}" fetchpriority="high">{% endif %}
+      {% for paragraph in article.paragraphs %}
+        {% if paragraph.heading %}<h2>{{ paragraph.text }}</h2>{% else %}<p>{{ paragraph.text|linebreaksbr }}</p>{% endif %}
+      {% endfor %}
+      <div class="notice-panel"><p>This guide provides general information and does not constitute legal advice or create a practitioner-client relationship. <a href="{% url 'legal' 'disclaimer' %}">Read the full disclaimer</a>.</p></div>
+    </div>
+    <aside class="side-card">
+      <h2>Have a question?</h2>
+      <p>Contact the firm to discuss whether it can help with your particular situation.</p>
+      <a class="button" href="{% url 'contact' %}">Discuss your matter</a>
+      <a class="text-link" href="{% url 'insights' %}">More guides</a>
+    </aside>
+  </div>
+</article>
+{% endblock %}

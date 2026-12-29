@@ -1,0 +1,12 @@
+{
+  "name": "thienyane-associates",
+  "private": true,
+  "scripts": {
+    "build:css": "tailwindcss -i ./styles/site.css -o ./static/css/site.css --minify",
+    "watch:css": "npm run build:css -- --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "tailwindcss": "4.3.5"
+  }
+}

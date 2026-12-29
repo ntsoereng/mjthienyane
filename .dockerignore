@@ -1,0 +1,14 @@
+.git
+.agents
+.codex
+.aws
+.venv
+.local
+.env
+__pycache__
+*.pyc
+*.sqlite3*
+*.log
+staticfiles
+artifacts
+node_modules

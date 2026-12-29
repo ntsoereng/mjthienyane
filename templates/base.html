@@ -1,0 +1,97 @@
+{% load static seo %}
+<!doctype html>
+<html lang="en-LS">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% include 'includes/appearance.html' %}
+  <title>{% block title %}{{ page_title }} | {{ firm.name }}{% endblock %}</title>
+  {% if preview_mode or workspace_preview or noindex or not page_title or document and not document.reviewed %}
+    <meta name="robots" content="noindex, nofollow">
+  {% endif %}
+  {% if page_title and not workspace_preview and not noindex %}
+    <meta name="description" content="{{ page_description|truncatechars:165 }}">
+    <link rel="canonical" href="{{ canonical_url }}">
+    <meta property="og:type" content="{% if article %}article{% else %}website{% endif %}">
+    <meta property="og:site_name" content="{{ firm.name }}">
+    <meta property="og:title" content="{{ page_title }} | {{ firm.name }}">
+    <meta property="og:description" content="{{ page_description|truncatechars:165 }}">
+    <meta property="og:url" content="{{ canonical_url }}">
+    {% if article.featured_image %}
+    <meta property="og:image" content="{{ site_origin }}{{ article.featured_image.url }}">
+    <meta property="og:image:alt" content="{{ article.featured_image_alt|default:article.title }}">
+    {% else %}
+    <meta property="og:image" content="{{ site_origin }}{{ firm.hero_image_url }}">
+    {% if not firm.hero_image %}<meta property="og:image:alt" content="Bronze Lady Justice holding the scales of justice">{% endif %}
+    {% endif %}
+    <meta name="twitter:card" content="summary_large_image">
+    {% structured_data %}
+  {% endif %}
+  <link rel="preload" href="{% static 'fonts/newsreader.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  <script src="{% static 'js/site.js' %}" defer></script>
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+{% if workspace_preview %}
+  <div class="bg-[#24103f] p-3 text-center text-sm text-white">Private staff preview · This view does not publish changes. <a class="underline" href="{{ workspace_editor_url }}">Return to the editor</a></div>
+{% endif %}
+<header class="site-header">
+  <div class="wrap flex items-center justify-between gap-4">
+    {% include 'includes/brand.html' %}
+    <nav class="desktop-nav hidden lg:flex" aria-label="Main navigation">{% include 'includes/navigation.html' %}</nav>
+    <div class="nav-actions flex items-center gap-3">
+      {% include 'includes/theme_toggle.html' %}
+      <a class="button nav-contact hidden sm:inline-flex" href="{% url 'contact' %}" {% if page == 'contact' %}aria-current="page"{% endif %}>Contact us</a>
+      <details class="mobile-nav lg:hidden">
+        <summary>Menu {% include 'includes/icon.html' with icon='menu' %}</summary>
+        <nav aria-label="Mobile navigation">
+          {% include 'includes/navigation.html' %}
+          <a href="{% url 'contact' %}" {% if page == 'contact' %}aria-current="page"{% endif %}>Contact us</a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+<main id="main" tabindex="-1">{% block content %}{% endblock %}</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.45fr_1fr_1fr_1.25fr]">
+      <div>
+        {% include 'includes/brand.html' %}
+        <p class="mt-5">{{ firm.tagline }}<br><span lang="st">Babuelli ba molao</span></p>
+      </div>
+      <nav class="footer-links" aria-label="Explore the website">
+        <h2>Explore</h2>
+        <a href="{% url 'about' %}">The firm</a>
+        <a href="{% url 'practices' %}">Practice areas</a>
+        <a href="{% url 'insights' %}">Insights</a>
+        <a href="{% url 'contact' %}">Contact the firm</a>
+      </nav>
+      <nav class="footer-links" aria-label="Legal notices">
+        <h2>Policies &amp; notices</h2>
+        {% include 'includes/notices.html' %}
+      </nav>
+      <div>
+        <h2>Maseru office</h2>
+        <address>{{ firm.address|linebreaksbr }}</address>
+        <a class="flex items-center gap-3 mt-4" href="{{ firm.phone_uri }}">{% include 'includes/icon.html' with icon='phone' %}{{ firm.phone }}</a>
+        <a class="flex items-center gap-3 mt-2" href="mailto:{{ firm.email }}">{% include 'includes/icon.html' with icon='mail' %}{{ firm.email }}</a>
+      </div>
+    </div>
+    <div class="footer-fine">
+      <p>Information on this site is general and does not constitute legal advice. Contacting the firm does not create a practitioner-client relationship. Please leave confidential information out of your first message. <a class="underline" href="{% url 'legal' 'disclaimer' %}">Read the full disclaimer</a>.</p>
+      <div class="flex flex-wrap items-center justify-between gap-x-5 gap-y-3 mt-6">
+        <span>© {% now 'Y' %} {{ firm.name }}</span>
+        {% if page == 'about' or page == 'home' and not firm.about_image %}
+        <span>Lesotho photograph by <a class="underline" href="https://commons.wikimedia.org/wiki/File:African_landscape.jpg" rel="external noreferrer">Tjeerd Wiersma</a> (<a class="underline" href="https://creativecommons.org/licenses/by/2.0/" rel="external noreferrer">CC BY 2.0</a>), cropped and tinted.</span>
+        {% endif %}
+        <a href="{% url 'workspace:home' %}" class="inline-flex gap-2 items-center">{% include 'includes/icon.html' with icon='lock' %} Staff sign-in</a>
+      </div>
+      {% if preview_mode %}<p class="mt-4">Website preview · Firm details and legal notices await approval.</p>{% endif %}
+    </div>
+  </div>
+</footer>
+</body>
+</html>

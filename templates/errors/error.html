@@ -1,0 +1,3 @@
+{% extends 'base.html' %}
+{% block title %}{{ error_code }} | M.J. Thienyane & Associates{% endblock %}
+{% block content %}<section class="wrap section error-page"><h1>{{ error_title }}</h1><p class="page-lead">{{ error_message }}</p><div class="hero-actions"><a class="button" href="{% url 'home' %}">Return home</a><a class="text-link" href="{% url 'contact' %}">Contact the firm</a></div></section>{% endblock %}

@@ -1,0 +1,4 @@
+<a class="area-card" href="{{ area.get_absolute_url }}">
+  {% if listing %}<h2>{{ area.title }}</h2>{% else %}<h3>{{ area.title }}</h3>{% endif %}
+  <p>{{ area.summary }}</p>
+</a>

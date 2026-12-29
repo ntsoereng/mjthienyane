@@ -1,0 +1,6 @@
+<article class="article-card">
+  {% if article.featured_image %}<img class="card-image" src="{{ article.featured_image.url }}" alt="{{ article.featured_image_alt }}" loading="lazy">{% endif %}
+  {% if listing %}<h2>{% else %}<h3>{% endif %}<a href="{{ article.get_absolute_url }}">{{ article.title }}</a>{% if listing %}</h2>{% else %}</h3>{% endif %}
+  <p>{{ article.summary }}</p>
+  <div class="article-meta">{{ article.category }} <span>·</span> {{ article.reading_minutes }} min read</div>
+</article>

@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% block content %}
+<header class="page-header">
+  <div class="wrap">
+    <h1>Contact the firm</h1>
+    <p class="page-lead">Call our office{% if form %}, <a class="underline text-purple" href="#contact-form">send an enquiry</a>{% endif %} or arrange a visit. If a deadline is approaching, please telephone promptly. Do not wait for an online response.</p>
+  </div>
+</header>
+<div class="wrap contact-layout section-bottom">
+  <aside class="contact-details" aria-label="Office contact details">
+    <div class="contact-block">
+      {% include 'includes/icon.html' with icon='phone' %}
+      <h2>Telephone</h2>
+      <a href="{{ firm.phone_uri }}">{{ firm.phone }}</a>
+      <p>{{ firm.office_hours|default:'Please call to confirm availability.' }}</p>
+    </div>
+    <div class="contact-block">
+      {% include 'includes/icon.html' with icon='mail' %}
+      <h2>Email</h2>
+      <a href="mailto:{{ firm.email }}">{{ firm.email }}</a>
+      <p>Keep your first email brief. Please leave out confidential details and attachments.</p>
+    </div>
+    <div class="contact-block">
+      {% include 'includes/icon.html' with icon='pin' %}
+      <h2>Visit by arrangement</h2>
+      <address>{{ firm.address|linebreaksbr }}</address>
+      <p>{{ firm.postal_address }}</p>
+    </div>
+    <div class="contact-block">
+      {% include 'includes/icon.html' with icon='lock' %}
+      <h2>Your privacy</h2>
+      <p>Authorised staff use your details to review and respond to your enquiry. We do not add you to a mailing list.</p>
+      <p>We schedule online enquiries for deletion after {{ retention_days }} days, unless a legal hold applies. You can call us instead.</p>
+      <p><a href="{% url 'legal' 'privacy' %}">Privacy policy</a> · <a href="{% url 'legal' 'cookies' %}">Cookie notice</a></p>
+    </div>
+  </aside>
+  <section class="enquiry-panel" id="contact-form" tabindex="-1" aria-labelledby="enquiry-title">
+    <h2 id="enquiry-title">Make an enquiry</h2>
+    {% if form %}
+      <p class="form-intro">Fields marked with an asterisk (*) are required.</p>
+      <div class="form-notice" id="form-notice">
+        {% include 'includes/icon.html' with icon='info' %}
+        <p>Sending this form does not make you a client or protect a deadline. Do not assume your message is privileged. Leave out identity numbers, evidence, financial details and information about others.</p>
+      </div>
+      <form method="post" action="{% url 'contact' %}#contact-form" id="enquiry-form" class="enquiry-form" aria-labelledby="enquiry-title" aria-describedby="form-notice">
+        {% csrf_token %}{{ form.form_token }}
+        {% if form.errors %}
+          <div class="form-errors" role="alert" tabindex="-1">
+            <h3>Please review your enquiry</h3>
+            {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+            <ul>
+              {% for field in form.visible_fields %}
+                {% if field.errors and field.name != 'website' %}
+                  <li><a href="#{{ field.id_for_label }}">{{ field.label|truncatewords:8 }}</a> — {{ field.errors.0 }}</li>
+                {% endif %}
+              {% endfor %}
+            </ul>
+          </div>
+        {% endif %}
+        <div class="hidden" aria-hidden="true"><label for="id_website">Leave this field empty</label>{{ form.website }}</div>
+        {% include 'includes/form_field.html' with field=form.full_name %}
+        <div class="form-two">
+          {% include 'includes/form_field.html' with field=form.email %}
+          {% include 'includes/form_field.html' with field=form.phone %}
+        </div>
+        {% include 'includes/form_field.html' with field=form.area %}
+        {% include 'includes/form_field.html' with field=form.preferred_contact %}
+        <div class="form-field">
+          <label for="{{ form.message.id_for_label }}">{{ form.message.label }} <span aria-hidden="true">*</span></label>
+          {{ form.message }}
+          <div class="input-helper">
+            <span id="message-help">15 to 1,500 characters. No confidential details.</span>
+            <span id="message-count" class="shrink-0" hidden></span>
+          </div>
+          {{ form.message.errors }}
+        </div>
+        <div class="consent-field">
+          {{ form.consent }}
+          <label for="{{ form.consent.id_for_label }}">
+            I have read the <a href="{% url 'legal' 'privacy' %}" target="_blank" rel="noopener">privacy policy<span class="sr-only"> (opens in a new tab)</span></a>
+            and <a href="{% url 'legal' 'disclaimer' %}" target="_blank" rel="noopener">legal disclaimer<span class="sr-only"> (opens in a new tab)</span></a>.
+            I agree to the <a href="{% url 'legal' 'terms' %}" target="_blank" rel="noopener">terms of use<span class="sr-only"> (opens in a new tab)</span></a>
+            and to being contacted about this enquiry. <span aria-hidden="true">*</span>
+          </label>
+        </div>
+        {{ form.consent.errors }}
+        <button class="button form-submit" type="submit">Send enquiry</button>
+        <p class="submit-note">This form uses an essential security cookie and limits repeated submissions to prevent abuse.</p>
+      </form>
+    {% else %}
+      <div class="notice-panel"><p>Online enquiries are currently paused. Please <a href="{{ firm.phone_uri }}">telephone the firm</a> or email us using the details on this page.</p></div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

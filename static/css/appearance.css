@@ -1,0 +1,44 @@
+/* Controls shared by the public site, workspace and Django administration. */
+:root { color-scheme: light; }
+@media screen {
+  :root[data-theme="dark"] { color-scheme: dark; }
+}
+button.appearance-toggle {
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--color-purple, var(--purple, currentColor));
+  cursor: pointer;
+}
+button.appearance-toggle:not([hidden]) { display: inline-flex; }
+button.appearance-toggle:hover { background: var(--color-mist, var(--soft, #ffffff1c)); }
+.appearance-toggle .icon {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.appearance-toggle[aria-pressed=false] svg:last-child,
+.appearance-toggle[aria-pressed=true] svg:first-child { display: none; }
+.saved-image { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin: .6rem 0 1rem; }
+.saved-image a { max-width: 100%; }
+.saved-image img, .custom-logo {
+  display: block;
+  background: white;
+  border-radius: .35rem;
+  object-fit: contain;
+  padding: .35rem;
+}
+.saved-image img { width: auto; max-width: min(100%, 15rem); max-height: 10rem; }
+.saved-image label { display: inline-flex; gap: .5rem; align-items: center; cursor: pointer; font-size: .875rem; }
+.saved-image input { width: 18px; height: 18px; }
+.custom-logo { max-height: 4rem; max-width: min(100%, 15rem); width: auto; height: auto; }

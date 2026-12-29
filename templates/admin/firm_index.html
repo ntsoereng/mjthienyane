@@ -1,0 +1,15 @@
+{% extends 'admin/index.html' %}{% load i18n %}
+{% block content %}
+<div class="firm-dashboard">
+  <p class="dashboard-intro">Manage the website, review new introductions and keep information current.</p>
+  <div class="dashboard-stats">
+    {% if show_inbox %}<a href="{% url 'admin:firm_enquiry_changelist' %}?status__exact=new"><span>New enquiries</span><strong>{{ inbox_counts.new|default:0 }}</strong><small>Awaiting an initial review</small></a><a href="{% url 'admin:firm_enquiry_changelist' %}?status__exact=reviewing"><span>Under review</span><strong>{{ inbox_counts.reviewing|default:0 }}</strong><small>In your intake workflow</small></a>{% endif %}
+    <div><span>Published resources</span><strong>{{ article_count }}</strong><small>General information on the website</small></div><div><span>Notices awaiting review</span><strong>{{ notices_to_review }}</strong><small>Policies need the firm's approval</small></div>
+  </div>
+  <section class="launch-review"><h2>Publication readiness</h2><p>Confirm the starter details and policies before enabling a public launch. Use <code>launch_review</code> from the deployment runbook to validate the recorded approvals.</p><ul><li>{% if launch_settings.contact_details_verified %}Confirmed{% else %}Pending{% endif %} · Firm address, telephone and email</li><li>{% if launch_settings.practice_areas_verified %}Confirmed{% else %}Pending{% endif %} · Services, articles and professional details</li><li>{% if launch_settings.legal_notices_reviewed %}Confirmed{% else %}Pending{% endif %} · Legal notices, retention and hosting arrangements</li></ul>{% if perms.firm.change_sitesettings %}<a href="{% url 'admin:firm_sitesettings_change' 1 %}">Review firm settings</a>{% endif %}</section>
+  {% if show_inbox %}<section class="dashboard-section"><div class="dashboard-heading"><h2>Recent enquiries</h2><a href="{% url 'admin:firm_enquiry_changelist' %}">Open protected inbox</a></div><p class="dashboard-caption">Client details are shown only when an authorised staff member opens a record. Access is recorded.</p><div class="dashboard-table-wrap"><table><thead><tr><th>Reference</th><th>Received</th><th>Status</th><th>Assigned to</th></tr></thead><tbody>{% for enquiry in recent_enquiries %}<tr><td><a href="{% url 'admin:firm_enquiry_change' enquiry.pk %}">{{ enquiry }}</a></td><td>{{ enquiry.created_at|date:'j M Y, H:i' }}</td><td><span class="admin-status">{{ enquiry.get_status_display }}</span></td><td>{{ enquiry.assigned_to|default:'Unassigned' }}</td></tr>{% empty %}<tr><td colspan="4" class="dashboard-empty">No enquiries yet. New website introductions will appear here.</td></tr>{% endfor %}</tbody></table></div></section>{% endif %}
+</div>
+{{ block.super }}
+{% if recent_audit %}<section class="dashboard-section"><h2>Recent activity</h2><ul class="audit-list">{% for event in recent_audit %}<li><span>{{ event.action }}</span><small>{{ event.created_at|date:'j M, H:i' }} · {{ event.actor|default:'System' }}</small></li>{% endfor %}</ul></section>{% endif %}
+{% endblock %}
+{% block sidebar %}{% endblock %}

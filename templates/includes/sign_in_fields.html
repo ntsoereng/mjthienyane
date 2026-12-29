@@ -1,0 +1,21 @@
+{% csrf_token %}
+<input type="hidden" name="next" value="{{ next }}">
+{% if verifying %}
+  <input type="hidden" name="username" value="{{ staff_username }}">
+  {% if form.otp_device.is_hidden %}
+    {{ form.otp_device }}
+    {% if form.otp_device.errors %}<p role="alert" class="errornote">The selected authenticator is unavailable. Please start again.</p>{% endif %}
+  {% else %}
+    {% include 'workspace/field.html' with field=form.otp_device %}
+  {% endif %}
+  {% include 'workspace/field.html' with field=form.otp_token %}
+{% else %}
+  {% include 'workspace/field.html' with field=form.username %}
+  {% include 'workspace/field.html' with field=form.password %}
+{% endif %}
+<div class="submit-row">
+  <button class="button full-width" type="submit">{% if pairing %}Pair &amp; sign in{% elif verifying %}Verify &amp; sign in{% else %}Continue{% endif %}</button>
+</div>
+{% if verifying %}
+  <p class="field-help">Use a fresh code within five minutes. <a href="{{ request.path }}">Start again</a></p>
+{% endif %}

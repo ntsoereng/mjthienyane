@@ -1,0 +1,16 @@
+<a class="brand" href="{% url 'home' %}" aria-label="{{ firm.name }} home">
+  {% if firm.logo and show_branding %}
+  <img class="custom-logo" src="{{ firm.logo.url }}" alt="{{ firm.name }}">
+  {% else %}
+  <svg viewBox="0 0 60 62" fill="currentColor" aria-hidden="true" focusable="false">
+    <path d="M30 0l3 5-3 4-3-4zm-2 10h4l-.4 28 2.6 4H26l2.4-4zM23 44h14l2 3H21zM18 49h24l2 3H16z"/>
+    <path d="M7 13c6 4 16-6 23-2 7-4 17 6 23 2-5 8-16-1-23 3-7-4-18 5-23-3Z"/>
+    <path d="M1 32h22c-1 8-20 8-22 0Zm36 0h22c-2 8-21 8-22 0Z"/>
+    <g fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round">
+      <path d="m3 33 9-18 9 18m18 0 9-18 9 18M5 40q5 14 25 19 20-5 25-19"/>
+    </g>
+    <circle cx="30" cy="13" r="3.8"/><circle cx="12" cy="15" r="2"/><circle cx="48" cy="15" r="2"/>
+  </svg>
+  <span class="wordmark">M.J. Thienyane<span>&amp; Associates</span></span>
+  {% endif %}
+</a>

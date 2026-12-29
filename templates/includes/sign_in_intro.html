@@ -1,0 +1,17 @@
+<h1>{% if pairing %}Pair your app{% elif verifying %}One more step{% else %}Welcome back.{% endif %}</h1>
+{% if verifying %}
+  <p class="lead">
+    {% if pairing %}
+      Scan the private setup QR in your authenticator app. Enter its current code to pair the app and sign in as <strong>{{ staff_username }}</strong>.
+    {% else %}
+      Enter the current code for <strong>{{ staff_username }}</strong> from your authenticator.
+    {% endif %}
+  </p>
+{% else %}
+  <p class="lead">Enter your username and password. We’ll ask for your authenticator code next.</p>
+{% endif %}
+{% if login_message or form.non_field_errors %}
+  <div class="form-error-summary errornote" role="alert">
+    {{ login_message }}{{ form.non_field_errors }}
+  </div>
+{% endif %}

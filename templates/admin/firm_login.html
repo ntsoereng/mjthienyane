@@ -1,0 +1,15 @@
+{% extends 'admin/base_site.html' %}{% load static %}
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'admin/css/login.css' %}">{% endblock %}
+{% block bodyclass %}{{ block.super }} login{% endblock %}
+{% block usertools %}{% include 'includes/theme_toggle.html' %}{% endblock %}{% block nav-global %}{% endblock %}{% block content_title %}{% endblock %}{% block breadcrumbs %}{% endblock %}{% block nav-sidebar %}{% endblock %}
+{% block content %}
+<div class="staff-login-intro">
+  {% include 'includes/sign_in_intro.html' %}
+</div>
+<div id="content-main">
+  <form action="{% url 'admin:login' %}" method="post" id="login-form">
+    {% include 'includes/sign_in_fields.html' %}
+  </form>
+</div>
+<p class="staff-login-help">Ask your website administrator for help setting up or replacing an authenticator.</p>
+{% endblock %}

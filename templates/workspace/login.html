@@ -1,0 +1,30 @@
+{% extends 'workspace/base.html' %}
+{% block title %}Staff sign-in{% endblock %}
+{% block shell %}
+<div class="sign-in-layout">
+  <aside class="sign-in-brand">
+    <a class="workspace-brand" href="{% url 'home' %}">
+      <span class="brand-monogram" aria-hidden="true">MJ</span><span>THIENYANE<small>&amp; ASSOCIATES</small></span>
+    </a>
+    <div>
+      <p class="login-title">Enquiries and website content</p>
+      <p>Manage enquiries and keep the firm’s information current.</p>
+    </div>
+    <p class="sign-in-footnote">Maseru, Lesotho · Authorised staff only</p>
+  </aside>
+  <main id="workspace-main" class="sign-in-main">
+    <div class="sign-in-card">
+      {% include 'includes/theme_toggle.html' %}
+      {% include 'includes/sign_in_intro.html' %}
+      <form action="{% url 'workspace:login' %}" method="post" class="workspace-form">
+        {% include 'includes/sign_in_fields.html' %}
+      </form>
+      <p class="sign-in-help">
+        {% include 'includes/icon.html' with icon='lock' %}
+        <span>Keep setup QR codes and sign-in codes private. For help setting up or replacing an authenticator, contact your website administrator.</span>
+      </p>
+      <a class="text-link" href="{% url 'home' %}">Return to the public website</a>
+    </div>
+  </main>
+</div>
+{% endblock %}

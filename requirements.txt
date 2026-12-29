@@ -1,0 +1,17 @@
+# Runtime dependencies, pinned to the versions verified for this build.
+# Refresh patches regularly and rerun the security suite and pip-audit.
+Django==5.2.20
+asgiref==3.13.0
+sqlparse==0.6.1
+cryptography==50.0.2
+cffi==2.1.1
+pycparser==3.12
+django-otp==1.7.5
+whitenoise==6.12.0
+gunicorn==23.0.0
+packaging==26.4
+dj-database-url==3.1.2
+psycopg[binary]==3.3.11
+psycopg-binary==3.3.11
+qrcode==8.2
+Pillow==13.0.0

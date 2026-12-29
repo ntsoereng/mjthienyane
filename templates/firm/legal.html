@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+<header class="page-header">
+  <div class="wrap">
+    <h1>{{ document.title }}</h1>
+    <p class="page-lead">{{ document.introduction }}</p>
+    <p class="article-date">
+      Version {{ document.version }}
+      {% if document.reviewed %} · Effective <time datetime="{{ document.effective_date|date:'Y-m-d' }}">{{ document.effective_date|date:'j F Y' }}</time>
+      {% else %}<span class="draft-notice">Draft for the firm’s review before launch.</span>{% endif %}
+    </p>
+  </div>
+</header>
+<div class="wrap detail-layout section-bottom">
+  <article class="prose">
+    {% for section in sections %}
+      <section {% if section.heading %}id="section-{{ forloop.counter }}"{% endif %}>
+        {% if section.heading %}<h2>{{ section.heading }}</h2>{% endif %}
+        {% for paragraph in section.paragraphs %}<p>{{ paragraph|linebreaksbr }}</p>{% endfor %}
+      </section>
+    {% endfor %}
+    {% if document.kind == 'cookies' %}
+    <section id="display-preference">
+      <h2>Display preference</h2>
+      <p>The website follows your device’s colour scheme. If you switch themes, your browser saves “light” or “dark” in local storage on this device. Clear the site’s stored data to return to your device setting.</p>
+    </section>
+    {% endif %}
+    <div class="notice-panel">
+      <p>{% if document.kind == 'privacy' %}For a privacy request{% elif document.kind == 'accessibility' %}To report a barrier or request information in another format{% else %}For help with this notice{% endif %}, call <a href="{{ firm.phone_uri }}">{{ firm.phone }}</a> or email <a href="mailto:{{ firm.email }}">{{ firm.email }}</a>. Please leave out sensitive case details.</p>
+    </div>
+  </article>
+  <aside class="legal-sidebar">
+    <h2>On this page</h2>
+    <nav aria-label="Policy contents">
+      {% for section in sections %}{% if section.heading %}<a href="#section-{{ forloop.counter }}">{{ section.heading }}</a>{% endif %}{% endfor %}
+      {% if document.kind == 'cookies' %}<a href="#display-preference">Display preference</a>{% endif %}
+    </nav>
+    <h2>Related information</h2>
+    <nav aria-label="Other legal notices">
+      {% include 'includes/notices.html' %}
+      <a href="{% url 'contact' %}">Contact the firm</a>
+    </nav>
+  </aside>
+</div>
+{% endblock %}

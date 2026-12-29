@@ -1,0 +1,12 @@
+<section class="contact-cta">
+  <div class="wrap flex flex-wrap items-center justify-between gap-8">
+    <div>
+      <h2>Talk to the firm</h2>
+      <p class="mt-3">A brief introduction is enough. Please leave out confidential details.</p>
+    </div>
+    <div class="hero-actions">
+      <a class="button button-light" href="{% url 'contact' %}">Make an enquiry</a>
+      <a class="phone-link" href="{{ firm.phone_uri }}">{% include 'includes/icon.html' with icon='phone' %}{{ firm.phone }}</a>
+    </div>
+  </div>
+</section>

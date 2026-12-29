@@ -1,0 +1,11 @@
+{% load static %}
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#2c124b">
+{% if firm.favicon and show_branding %}
+  <link rel="icon" href="{{ firm.favicon.url }}" type="image/png">
+  <link rel="apple-touch-icon" href="{{ firm.favicon.url }}">
+{% else %}
+  <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+{% endif %}
+<script src="{% static 'js/theme.js' %}"></script>
+<link rel="stylesheet" href="{% static 'css/appearance.css' %}">

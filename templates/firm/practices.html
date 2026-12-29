@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<header class="page-header">
+  <div class="wrap">
+    <h1>Practice areas</h1>
+    <p class="page-lead">Choose the area closest to your question. If you’re unsure where to start, <a class="underline text-purple" href="{% url 'contact' %}">contact the firm</a> with a brief description.</p>
+  </div>
+</header>
+<div class="wrap section-bottom">
+  <div class="card-grid">
+    {% for area in areas %}{% include 'includes/area_card.html' with listing=True %}{% empty %}<p>Call <a class="underline" href="{{ firm.phone_uri }}">{{ firm.phone }}</a> to discuss available services.</p>{% endfor %}
+  </div>
+  <div class="notice-panel">
+    {% include 'includes/icon.html' with icon='info' %}
+    <p>These are areas for initial enquiries. We need to confirm availability and check for conflicts of interest before agreeing to act. <a href="{% url 'legal' 'disclaimer' %}">Read our legal disclaimer</a>.</p>
+  </div>
+</div>
+{% include 'includes/contact_cta.html' %}
+{% endblock %}

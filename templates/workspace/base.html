@@ -1,0 +1,43 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  {% include 'includes/appearance.html' %}
+  <title>{% block title %}{{ workspace_title|default:'Staff sign-in' }}{% endblock %} | Firm workspace</title>
+  <link rel="stylesheet" href="{% static 'css/workspace.css' %}">
+</head>
+<body>
+<a class="skip-link" href="#workspace-main">Skip to content</a>
+{% block shell %}
+<div class="workspace-shell">
+  <aside class="workspace-sidebar" aria-label="Staff tools">
+    <a class="workspace-brand" href="{% url 'workspace:home' %}"><span class="brand-monogram" aria-hidden="true">MJ</span><span>THIENYANE<small>& ASSOCIATES</small></span></a>
+    <p class="sidebar-caption">Firm workspace</p>
+    <nav class="sidebar-nav" aria-label="Workspace navigation">
+      <a href="{% url 'workspace:home' %}" {% if workspace_page == 'overview' %}aria-current="page"{% endif %}>{% include 'includes/icon.html' with icon='home' %} Overview</a>
+      {% if perms.firm.view_enquiry %}<a href="{% url 'workspace:enquiries' %}" {% if workspace_page == 'enquiries' %}aria-current="page"{% endif %}>{% include 'includes/icon.html' with icon='mail' %} Enquiries</a>{% endif %}
+      {% if workspace_sections %}<span class="nav-heading">The website</span>{% endif %}
+      {% for section in workspace_sections %}<a href="{% url 'workspace:content_list' section.key %}" {% if workspace_page == section.key %}aria-current="page"{% endif %}>{% include 'includes/icon.html' with icon='document' %} {{ section.title }}</a>{% endfor %}
+      {% if perms.firm.view_sitesettings or perms.firm.change_sitesettings %}<a href="{% url 'workspace:settings' %}" {% if workspace_page == 'settings' %}aria-current="page"{% endif %}>{% include 'includes/icon.html' with icon='briefcase' %} Firm & website settings</a>{% endif %}
+      <span class="nav-heading">Access & accountability</span>
+      {% if perms.firm.view_auditevent %}<a href="{% url 'workspace:activity' %}" {% if workspace_page == 'activity' %}aria-current="page"{% endif %}>{% include 'includes/icon.html' with icon='shield' %} Activity & audit</a>{% endif %}
+      {% if request.user.is_superuser %}<a href="{% url 'workspace:staff_access' %}" {% if workspace_page == 'access' %}aria-current="page"{% endif %}>{% include 'includes/icon.html' with icon='people' %} Staff access</a>{% endif %}
+      <a href="{% url 'workspace:account' %}" {% if workspace_page == 'account' %}aria-current="page"{% endif %}>{% include 'includes/icon.html' with icon='lock' %} Your account</a>
+    </nav>
+    <div class="sidebar-footnote">{% include 'includes/icon.html' with icon='lock' %}<span>Protected staff access.<br>Your activity is recorded.</span></div>
+  </aside>
+  <div class="workspace-body">
+    <header class="workspace-topbar"><span class="workspace-location">Maseru, Lesotho</span><div>{% include 'includes/theme_toggle.html' %}<a class="website-link" href="{% url 'home' %}" target="_blank" rel="noopener">View website<span class="sr-only"> (opens a new tab)</span></a><span class="user-label">{{ request.user.get_short_name|default:request.user.username }}</span><form action="{% url 'workspace:logout' %}" method="post">{% csrf_token %}<button class="sign-out" type="submit">Sign out</button></form></div></header>
+    <main id="workspace-main" class="workspace-main" tabindex="-1">
+      <div class="workspace-heading"><div><h1>{{ workspace_title }}</h1></div>{% block page_actions %}{% endblock %}</div>
+      {% if messages %}<div class="messages" aria-live="polite">{% for message in messages %}<p class="message {{ message.tags }}">{{ message }}</p>{% endfor %}</div>{% endif %}
+      {% block content %}{% endblock %}
+      <footer class="workspace-footer"><span>Firm workspace</span><span>Staff sessions close after 15 minutes of inactivity.</span></footer>
+    </main>
+  </div>
+</div>
+{% endblock %}
+</body></html>

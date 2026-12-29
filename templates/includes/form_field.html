@@ -1,0 +1,8 @@
+<div class="form-field">
+  <label for="{{ field.id_for_label }}">
+    {{ field.label }}
+    {% if field.field.required %}<span aria-hidden="true">*</span>{% else %}<span class="optional">({% if field.name == 'phone' %}required for a call{% else %}optional{% endif %})</span>{% endif %}
+  </label>
+  {{ field }}
+  {{ field.errors }}
+</div>
